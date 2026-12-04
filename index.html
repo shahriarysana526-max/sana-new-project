@@ -3,488 +3,1008 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEMAP PRO</title>
+<title>StudyFlow - برنامه‌ریز هوشمند</title>
+
 <style>
-:root{
---bg:#101827;--panel:#192438;--panel2:#202f49;
---text:#eef4ff;--muted:#9aabc4;--accent:#70a7ff;
---accent2:#9b8cff;--green:#57d6a0;
---border:#2c3b55;--danger:#ff7885;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-body.light{
---bg:#f2f5fb;--panel:#fff;--panel2:#edf2fa;
---text:#1b2940;--muted:#66758c;--accent:#397de0;
---accent2:#7966d9;--green:#159b70;
---border:#dce4ef;--danger:#d84d5d;
+
+:root {
+  --primary: #2878d7;
+  --dark: #1555a0;
+  --light: #edf5ff;
+  --bg: #f3f7fc;
+  --white: #ffffff;
+  --text: #263b55;
+  --muted: #8291a5;
+  --border: #e4ebf3;
+  --green: #20a46b;
+  --red: #df5656;
 }
-header{
-padding:24px 5%;display:flex;justify-content:space-between;
-align-items:center;gap:12px;flex-wrap:wrap;
-border-bottom:1px solid var(--border);
+
+body {
+  font-family: Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
 }
-h1{font-size:25px;margin:0}
-header p{margin:7px 0 0;color:var(--muted);font-size:13px}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:white;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-button.danger{background:var(--danger)}
-</style>
-<style>
-nav{
-display:flex;gap:8px;overflow:auto;padding:14px 5%;
-border-bottom:1px solid var(--border)
+
+button, input, select {
+  font-family: inherit;
 }
-nav button{
-white-space:nowrap;background:transparent;color:var(--muted);
-border:1px solid var(--border)
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: .2s;
 }
-nav button.active{background:var(--accent);color:white}
-main{max-width:1150px;margin:24px auto;padding:0 18px}
-.view{display:none}
-.view.active{display:block}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:14px
+
+button:active {
+  transform: scale(.97);
 }
-.card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:18px;padding:18px;margin-bottom:14px
+
+input, select {
+  outline: none;
 }
-.stat{font-size:28px;font-weight:bold;margin:10px 0}
-.muted{color:var(--muted);font-size:13px}
-.section-title{font-size:19px;margin:8px 0 16px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-</style>
-<style>
-.field{
-width:100%;padding:12px;border-radius:11px;
-border:1px solid var(--border);
-background:var(--panel2);color:var(--text);
-margin:6px 0 12px
+header {
+  background: linear-gradient(135deg,#2878d7,#124b96);
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 25px 25px;
 }
-.progress{
-height:9px;background:var(--panel2);
-border-radius:20px;overflow:hidden
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
 }
-.fill{
-height:100%;
-background:linear-gradient(90deg,var(--accent),var(--accent2));
-width:0%;transition:.3s
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
 }
-.item{
-display:flex;align-items:center;justify-content:space-between;
-gap:10px;padding:12px 0;border-bottom:1px solid var(--border)
+
+.header-subtitle {
+  font-size: 12px;
+  opacity: .85;
+  margin-top: 5px;
 }
-.item.done .item-name{text-decoration:line-through;color:var(--muted)}
-.item-name{flex:1}
-.small{font-size:12px;color:var(--muted)}
-.pill{
-font-size:12px;padding:5px 9px;border-radius:20px;
-background:var(--panel2);color:var(--muted)
+
+.nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 22px;
+  padding-bottom: 5px;
 }
-</style>
-<style>
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
-.bar-wrap{
-height:90px;background:var(--panel2);border-radius:8px;
-display:flex;align-items:end;overflow:hidden
+
+.nav button {
+  background: rgba(255,255,255,.15);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 12px;
 }
-.bar{width:100%;background:var(--accent);border-radius:8px 8px 0 0}
-.day{font-size:11px;color:var(--muted);margin-top:7px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.calendar div{
-padding:12px 3px;text-align:center;
-border-radius:9px;background:var(--panel2);font-size:13px
+
+.nav button.active {
+  background: white;
+  color: var(--dark);
 }
-.calendar .today{background:var(--accent);color:white}
-.calendar .head{background:transparent;color:var(--muted)}
-textarea{min-height:160px;resize:vertical}
-.timer{font-size:54px;font-weight:bold;text-align:center;margin:25px 0;color:var(--accent)}
-@media(max-width:600px){
-header{padding:18px}h1{font-size:21px}
-.card{padding:15px}.timer{font-size:44px}
+
+.container {
+  max-width: 1000px;
+  width: 93%;
+  margin: 25px auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 18px 10px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.stat-card .number {
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.stat-card .label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 17px;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 20px;
+  background: #e8eff8;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#54a5f4,#1765bd);
+  transition: width .3s;
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #64788e;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfdff;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--primary);
+}
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-soft {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.btn-danger {
+  background: #fff0f0;
+  color: var(--red);
+}
+
+.btn-success {
+  background: #e9f8f0;
+  color: var(--green);
+}
+
+.full {
+  width: 100%;
+  margin-top: 15px;
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.task.done {
+  background: #f4fbf7;
+}
+
+.task.done .task-name {
+  text-decoration: line-through;
+  opacity: .6;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.task-actions button {
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 13px;
+}
+.timer-display {
+  font-size: 52px;
+  color: var(--primary);
+  text-align: center;
+  font-weight: bold;
+  direction: ltr;
+  margin: 20px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  height: 170px;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-column {
+  flex: 1;
+  max-width: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.chart-bar {
+  width: 70%;
+  min-height: 3px;
+  border-radius: 8px 8px 0 0;
+  background: #4a91e0;
+}
+
+.chart-column span {
+  font-size: 10px;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px;
+}
+
+@media(max-width:650px) {
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+
+  .timer-display {
+    font-size: 44px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div>
-<h1>✦ LIFEMAP PRO</h1>
-<p>برنامه‌ریزی کن، پیشرفتت رو ببین، به هدفت نزدیک شو.</p>
-</div>
-<button class="secondary" id="themeBtn">:sunny: / :crescent_moon: تغییر تم</button>
+  <div class="header-inner">
+    <div class="logo">StudyFlow ✦</div>
+    <div class="header-subtitle">
+      برنامه‌ریز هوشمند درس و مطالعه
+    </div>
+
+    <nav class="nav">
+      <button class="active" data-page="dashboard">خانه</button>
+      <button data-page="schedule">برنامه درسی</button>
+      <button data-page="subjects">درس‌ها</button>
+      <button data-page="timer">تایمر</button>
+      <button data-page="statistics">آمار</button>
+    </nav>
+  </div>
 </header>
 
-<nav id="tabs">
-<button class="active" data-view="dashboard">داشبورد</button>
-<button data-view="tasks">کارها</button>
-<button data-view="study">مطالعه</button>
-<button data-view="goals">هدف‌ها</button>
-<button data-view="calendar">تقویم</button>
-<button data-view="focus">تمرکز</button>
-<button data-view="notes">یادداشت‌ها</button>
-</nav>
+<main class="container">
+<section class="page active" id="dashboard">
 
-<main>
-<section class="view active" id="dashboard">
-<h2 class="section-title">داشبورد امروز</h2>
-<div class="grid">
-<div class="card">
-<div class="muted">کارهای انجام‌شده</div>
-<div class="stat" id="doneCount">۰</div>
-<div class="muted">از <span id="allCount">۰</span> کار</div>
-</div>
-<div class="card">
-<div class="muted">زمان مطالعه</div>
-<div class="stat" id="studyTotal">۰</div>
-<div class="muted">دقیقه ثبت‌شده</div>
-</div>
+  <div class="cards">
+    <div class="stat-card">
+      <div class="number" id="totalTasks">۰</div>
+      <div class="label">کل برنامه‌ها</div>
+    </div>
 
-<div class="card">
-<div class="muted">پیشرفت کارها</div>
-<div class="stat" id="taskPercent">۰٪</div>
-<div class="progress">
-<div class="fill" id="taskFill"></div>
-</div>
-</div>
-</div>
+    <div class="stat-card">
+      <div class="number" id="doneTasks">۰</div>
+      <div class="label">انجام‌شده</div>
+    </div>
 
-<div class="grid" style="margin-top:14px">
-<div class="card">
-<h3>کارهای امروز</h3>
-<div id="dashTasks" class="muted">هنوز کاری اضافه نکردی.</div>
-</div>
-<div class="card">
-<h3>مطالعه هفتگی</h3>
-<div class="week" id="weekChart"></div>
-</div>
-</div>
+    <div class="stat-card">
+      <div class="number" id="totalMinutes">۰</div>
+      <div class="label">دقیقه برنامه‌ریزی</div>
+    </div>
 
-<div class="card">
-<h3>هدف‌ها</h3>
-<div id="dashGoals" class="muted">هنوز هدفی ثبت نشده.</div>
-</div>
-</section>
-<section class="view" id="tasks">
-<h2 class="section-title">مدیریت کارها</h2>
-<div class="card">
-<form id="taskForm">
-<label>عنوان کار</label>
-<input class="field" id="taskInput" placeholder="مثلاً مرور علوم" required>
-<div class="row">
-<input class="field" id="taskDate" type="date">
-<select class="field" id="taskPriority">
-<option value="معمولی">اولویت معمولی</option>
-<option value="مهم">مهم</option>
-<option value="ضروری">ضروری</option>
-</select>
-</div>
-<button>＋ افزودن کار</button>
-</form>
-</div>
-<div class="card">
-<div class="row">
-<h3>فهرست کارها</h3>
-<select class="field" id="taskFilter">
-<option value="all">همه کارها</option>
-<option value="open">انجام‌نشده</option>
-<option value="done">انجام‌شده</option>
-</select>
-</div>
-<div id="taskList"></div>
-</div>
+    <div class="stat-card">
+      <div class="number" id="percent">۰٪</div>
+      <div class="label">درصد پیشرفت</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">پیشرفت کلی من :sparkles:</div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="mainProgress"></div>
+    </div>
+
+    <p class="muted" id="progressLabel">
+      هنوز برنامه‌ای ثبت نشده است.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">برنامه‌های امروز</div>
+    <div class="task-list" id="todayList"></div>
+  </div>
+
 </section>
 
-<section class="view" id="study">
-<h2 class="section-title">ثبت زمان مطالعه</h2>
-<div class="card">
-<form id="studyForm">
-<label>درس یا موضوع</label>
-<input class="field" id="subjectInput" placeholder="مثلاً ریاضی" required>
-<label>مدت مطالعه (دقیقه)</label>
-<input class="field" id="minutesInput" type="number" min="1" max="1440" placeholder="۴۵" required>
-<button>ثبت جلسه مطالعه</button>
-</form>
-</div>
-<div class="card">
-<h3>جلسه‌های ثبت‌شده</h3>
-<div id="studyList"></div>
-</div>
+<section class="page" id="schedule">
+
+  <div class="panel">
+    <div class="panel-title">:heavy_plus_sign: برنامه جدید</div>
+
+    <form id="taskForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>نام درس</label>
+          <input id="subjectInput" required
+          placeholder="مثلاً علوم">
+        </div>
+
+        <div class="field">
+          <label>مدت مطالعه (دقیقه)</label>
+          <input id="durationInput" type="number"
+          min="1" max="1440" value="45" required>
+        </div>
+
+        <div class="field">
+          <label>تاریخ</label>
+          <input id="dateInput" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>ساعت</label>
+          <input id="timeInput" type="time" required>
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary full">
+        ثبت برنامه
+      </button>
+
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">فهرست برنامه‌ها</div>
+
+    <div class="field" style="margin-bottom:15px">
+      <label>فیلتر برنامه‌ها</label>
+      <select id="taskFilter">
+        <option value="all">همه برنامه‌ها</option>
+        <option value="today">فقط امروز</option>
+        <option value="pending">انجام‌نشده‌ها</option>
+        <option value="done">انجام‌شده‌ها</option>
+      </select>
+    </div>
+
+    <div class="task-list" id="allTasks"></div>
+  </div>
+
+</section>
+<section class="page" id="subjects">
+
+  <div class="panel">
+    <div class="panel-title">:books: مدیریت درس‌ها</div>
+
+    <p class="muted" style="margin-bottom:15px">
+      درس‌هایی که در برنامه‌هایت ثبت کرده‌ای:
+    </p>
+
+    <div id="subjectSummary"></div>
+  </div>
+
 </section>
 
-<section class="view" id="goals">
-<h2 class="section-title">هدف‌های من</h2>
-<div class="card">
-<form id="goalForm">
-<label>عنوان هدف</label>
-<input class="field" id="goalInput" placeholder="مثلاً یادگیری زبان انگلیسی" required>
-<button>＋ افزودن هدف</button>
-</form>
-</div>
-<div class="card">
-<div id="goalList"></div>
-</div>
+<section class="page" id="timer">
+
+  <div class="panel">
+    <div class="panel-title">⏱ تایمر مطالعه</div>
+
+    <p class="muted" style="text-align:center">
+      زمان مطالعه و استراحتت را مدیریت کن.
+    </p>
+
+    <div class="timer-display" id="timerDisplay">
+      25:00
+    </div>
+
+    <p id="timerMode" class="muted"
+    style="text-align:center">
+      زمان مطالعه
+    </p>
+
+    <div class="timer-controls">
+      <button class="btn btn-primary" id="startTimer">
+        شروع
+      </button>
+
+      <button class="btn btn-soft" id="pauseTimer">
+        توقف
+      </button>
+
+      <button class="btn btn-danger" id="resetTimer">
+        بازنشانی
+      </button>
+    </div>
+
+    <div class="timer-controls" style="margin-top:15px">
+      <button class="btn btn-soft" data-minutes="25">
+        ۲۵ دقیقه
+      </button>
+
+      <button class="btn btn-soft" data-minutes="45">
+        ۴۵ دقیقه
+      </button>
+
+      <button class="btn btn-soft"
+      data-minutes="5" data-break="yes">
+        استراحت ۵ دقیقه
+      </button>
+    </div>
+
+  </div>
+
+</section>
+<section class="page" id="statistics">
+
+  <div class="panel">
+    <div class="panel-title">:bar_chart: آمار عملکرد</div>
+
+    <div class="chart-bars" id="weeklyChart"></div>
+
+    <p class="muted" style="margin-top:15px">
+      تعداد درس‌های انجام‌شده در روزهای هفته
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">⚙ تنظیمات اطلاعات</div>
+
+    <button class="btn btn-soft full" id="exportBtn">
+      دریافت نسخه پشتیبان
+    </button>
+
+    <button class="btn btn-soft full" id="importBtn">
+      بازیابی نسخه پشتیبان
+    </button>
+
+    <input type="file" id="importFile"
+    accept=".json,application/json" hidden>
+
+    <button class="btn btn-danger full" id="clearBtn">
+      پاک کردن تمام برنامه‌ها
+    </button>
+
+  </div>
+
 </section>
 
-<section class="view" id="calendar">
-<h2 class="section-title">تقویم</h2>
-<div class="card">
-<div class="row">
-<button class="secondary" id="prevMonth">ماه قبل</button>
-<h3 id="monthTitle" style="text-align:center"></h3>
-<button class="secondary" id="nextMonth">ماه بعد</button>
-</div>
-<div class="calendar" id="calendarGrid"></div>
-</div>
-<p class="muted">این تقویم بر اساس تاریخ میلادی دستگاه نمایش داده می‌شود.</p>
-</section>
-<section class="view" id="focus">
-<h2 class="section-title">اتاق تمرکز</h2>
-<div class="card">
-<p class="muted" style="text-align:center">۲۵ دقیقه تمرکز، سپس ۵ دقیقه استراحت</p>
-<div class="timer" id="timer">25:00</div>
-<div class="row">
-<button id="timerStart">شروع</button>
-<button class="secondary" id="timerPause">توقف</button>
-<button class="secondary" id="timerReset">شروع دوباره</button>
-</div>
-</div>
-</section>
-
-<section class="view" id="notes">
-<h2 class="section-title">یادداشت‌های من</h2>
-<div class="card">
-<label>هر چیزی که می‌خواهی اینجا بنویس؛ خودکار ذخیره می‌شود.</label>
-<textarea class="field" id="notesArea" placeholder="ایده‌ها، برنامه‌ها و یادداشت‌ها..."></textarea>
-<p class="muted" id="saveStatus">ذخیره خودکار فعال است.</p>
-</div>
-</section>
 </main>
 
+<footer>
+  StudyFlow ✦
+  <br>
+  برنامه‌ریزی امروز، موفقیت فردا
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{
-try{return JSON.parse(localStorage.getItem(key))??fallback}
-catch{return fallback}
-};
-let tasks=read('lm_tasks',[]);
-let studies=read('lm_studies',[]);
-let goals=read('lm_goals',[]);
-$('notesArea').value=localStorage.getItem('lm_notes')||'';
-document.querySelectorAll('#tabs button').forEach(btn=>{
-btn.addEventListener('click',()=>{
-document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
-document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-btn.classList.add('active');
-$(btn.dataset.view).classList.add('active');
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = 'studyflow_complete_v1';
+
+let tasks = [];
+
+try {
+  tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  if (!Array.isArray(tasks)) tasks = [];
+} catch(error) {
+  tasks = [];
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function today() {
+  const d = new Date();
+
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,'0'),
+    String(d.getDate()).padStart(2,'0')
+  ].join('-');
+}
+
+function number(value) {
+  return Number(value).toLocaleString('fa-IR');
+}
+
+$('dateInput').value = today();
+
+$('taskForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const subject = $('subjectInput').value.trim();
+  const duration = Number($('durationInput').value);
+  const date = $('dateInput').value;
+  const time = $('timeInput').value;
+
+  if(!subject  !date  !time ||
+     !Number.isInteger(duration) ||
+     duration < 1 || duration > 1440) {
+    alert('اطلاعات واردشده معتبر نیست.');
+    return;
+  }
+
+  tasks.push({
+    id: Date.now() + Math.random(),
+    subject,
+    duration,
+    date,
+    time,
+    done: false
+  });
+
+  save();
+  render();
+
+  $('taskForm').reset();
+  $('dateInput').value = today();
+
+  alert('برنامه با موفقیت ثبت شد!');
 });
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[c]);
+}
+
+function taskHTML(task) {
+  return 
+  <div class="task ${task.done ? 'done' : ''}">
+    <div class="task-info">
+      <div class="task-name">${escapeHTML(task.subject)}</div>
+
+      <div class="task-meta">
+        ${escapeHTML(task.date)}
+        | ${escapeHTML(task.time)}
+        | ${number(task.duration)} دقیقه
+      </div>
+    </div>
+
+    <div class="task-actions">
+
+      <button class="btn-success"
+      data-action="toggle" data-id="${task.id}">
+        ${task.done ? 'برگشت' : 'انجام شد'}
+      </button>
+
+      <button class="btn-soft"
+      data-action="edit" data-id="${task.id}">
+        ویرایش
+      </button>
+
+      <button class="btn-danger"
+      data-action="delete" data-id="${task.id}">
+        حذف
+      </button>
+
+    </div>
+  </div>;
+}
+
+function renderLists() {
+  const filter = $('taskFilter').value;
+
+  let filtered = [...tasks];
+
+  if(filter === 'today') {
+    filtered = filtered.filter(t => t.date === today());
+  }
+
+  if(filter === 'done') {
+    filtered = filtered.filter(t => t.done);
+  }
+
+  if(filter === 'pending') {
+    filtered = filtered.filter(t => !t.done);
+  }
+
+  filtered.sort((a,b) =>
+    (a.date+a.time).localeCompare(b.date+b.time)
+  );
+
+  $('allTasks').innerHTML = filtered.length
+    ? filtered.map(taskHTML).join('')
+    : '<div class="empty">برنامه‌ای وجود ندارد.</div>';
+
+  const todayTasks = tasks.filter(t => t.date === today());
+
+  $('todayList').innerHTML = todayTasks.length
+    ? todayTasks.map(taskHTML).join('')
+    : '<div class="empty">برای امروز برنامه‌ای نداری.</div>';
+}
+
+function renderSubjects() {
+  const names = [...new Set(tasks.map(t => t.subject))];
+
+  $('subjectSummary').innerHTML = names.length
+    ? names.map(name => {
+        const list = tasks.filter(t => t.subject === name);
+        const done = list.filter(t => t.done).length;
+
+        return 
+        <div class="task" style="margin-bottom:10px">
+          <div class="task-info">
+            <div class="task-name">${escapeHTML(name)}</div>
+            <div class="task-meta">
+              ${number(done)} از ${number(list.length)} برنامه انجام شده
+            </div>
+          </div>
+        </div>;
+      }).join('')
+    : '<div class="empty">هنوز درسی ثبت نشده است.</div>';
+}
+
+function renderStats() {
+  const total = tasks.length;
+  const done = tasks.filter(t => t.done).length;
+  const minutes = tasks.reduce((s,t) => s+t.duration,0);
+  const percent = total ? Math.round(done/total*100) : 0;
+
+  $('totalTasks').textContent = number(total);
+  $('doneTasks').textContent = number(done);
+  $('totalMinutes').textContent = number(minutes);
+  $('percent').textContent = number(percent)+'٪';
+
+  $('mainProgress').style.width = percent+'%';
+
+  $('progressLabel').textContent = total
+    ? ${number(done)} برنامه از ${number(total)} برنامه انجام شده است.
+    : 'هنوز برنامه‌ای ثبت نشده است.';
+}
+
+function render() {
+  renderLists();
+  renderSubjects();
+  renderStats();
+  renderChart();
+}
+
+$('taskFilter').addEventListener('change', renderLists);
+function handleTaskAction(event) {
+  const button = event.target.closest('button[data-action]');
+  if(!button) return;
+
+  const id = button.dataset.id;
+  const task = tasks.find(t => String(t.id) === id);
+  if(!task) return;
+
+  const action = button.dataset.action;
+
+  if(action === 'toggle') {
+    task.done = !task.done;
+  }
+
+  if(action === 'delete') {
+    if(!confirm('این برنامه حذف شود؟')) return;
+
+    tasks = tasks.filter(t => String(t.id) !== id);
+  }
+
+  if(action === 'edit') {
+    const name = prompt('نام درس:',task.subject);
+    if(name === null) return;
+
+    const duration = prompt('مدت مطالعه به دقیقه:',task.duration);
+    if(duration === null) return;
+
+    if(!name.trim() ||
+       !Number.isInteger(Number(duration)) ||
+       Number(duration) < 1 ||
+       Number(duration) > 1440) {
+      alert('اطلاعات معتبر نیست.');
+      return;
+    }
+
+    task.subject = name.trim();
+    task.duration = Number(duration);
+  }
+
+  save();
+  render();
+}
+
+$('allTasks').addEventListener('click',handleTaskAction);
+$('todayList').addEventListener('click',handleTaskAction);
+let seconds = 25*60;
+let timerInterval = null;
+let timerMode = 'study';
+
+function updateClock() {
+  const min = Math.floor(seconds/60);
+  const sec = seconds%60;
+
+  $('timerDisplay').textContent =
+    String(min).padStart(2,'0')+':' +
+    String(sec).padStart(2,'0');
+}
+
+function pauseClock() {
+  if(timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function resetClock() {
+  pauseClock();
+  seconds = timerMode === 'break' ? 5*60 : 25*60;
+  updateClock();
+}
+
+$('startTimer').onclick = () => {
+  if(timerInterval !== null) return;
+
+  timerInterval = setInterval(() => {
+    if(seconds > 0) {
+      seconds--;
+      updateClock();
+    } else {
+      pauseClock();
+      alert('زمان به پایان رسید!');
+    }
+  },1000);
+};
+
+$('pauseTimer').onclick = pauseClock;
+$('resetTimer').onclick = resetClock;
+
+document.querySelectorAll('[data-minutes]').forEach(button => {
+  button.onclick = () => {
+    pauseClock();
+
+    timerMode = button.dataset.break ? 'break' : 'study';
+    seconds = Number(button.dataset.minutes)*60;
+
+    $('timerMode').textContent =
+      timerMode === 'break' ? 'زمان استراحت' : 'زمان مطالعه';
+
+    updateClock();
+  };
+});
+function renderChart() {
+  const names = ['ش','ی','د','س','چ','پ','ج'];
+  const d = new Date();
+  const offset = d.getDay() === 0 ? -6 : 1-d.getDay();
+  const monday = new Date(d);
+
+  monday.setDate(d.getDate()+offset);
+  const counts = [];
+
+  for(let i=0;i<7;i++) {
+    const date = new Date(monday);
+    date.setDate(monday.getDate()+i);
+
+    const key = [
+      date.getFullYear(),
+      String(date.getMonth()+1).padStart(2,'0'),
+      String(date.getDate()).padStart(2,'0')
+    ].join('-');
+
+    counts.push(
+      tasks.filter(t => t.date === key && t.done).length
+    );
+  }
+
+  const max = Math.max(1,...counts);
+
+  $('weeklyChart').innerHTML = counts.map((count,i) => 
+    <div class="chart-column">
+      <span>${number(count)}</span>
+      <div class="chart-bar"
+      style="height:${Math.max(3,count/max*110)}px"></div>
+      <span>${names[i]}</span>
+    </div>
+  ).join('');
+}
+
+document.querySelectorAll('.nav button').forEach(button => {
+  button.addEventListener('click',() => {
+    document.querySelectorAll('.nav button')
+      .forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.page')
+      .forEach(page => page.classList.remove('active'));
+
+    $(button.dataset.page).classList.add('active');
+  });
 });
 
-$('themeBtn').onclick=()=>{
-document.body.classList.toggle('light');
-localStorage.setItem('lm_light',document.body.classList.contains('light')?'1':'0');
-};
-if(localStorage.getItem('lm_light')==='1')document.body.classList.add('light');
+$('exportBtn').onclick = () => {
+  const data = JSON.stringify(tasks,null,2);
+  const blob = new Blob([data], {
+    type:'application/json'
+  });
 
-const save=()=>{
-localStorage.setItem('lm_tasks',JSON.stringify(tasks));
-localStorage.setItem('lm_studies',JSON.stringify(studies));
-localStorage.setItem('lm_goals',JSON.stringify(goals));
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'StudyFlow-backup.json';
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async event => {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+
+    if(!Array.isArray(data)) {
+      throw new Error('Invalid data');
+    }
+
+    if(!data.every(t =>
+      t && typeof t.subject === 'string' &&
+      Number.isFinite(t.duration) &&
+      t.duration > 0 &&
+      typeof t.date === 'string' &&
+      typeof t.time === 'string' &&
+      typeof t.done === 'boolean'
+    )) {
+      throw new Error('Invalid task');
+    }
+
+    tasks = data;
+    save();
+    render();
+
+    alert('اطلاعات با موفقیت بازیابی شد.');
+  } catch(error) {
+    alert('فایل پشتیبان معتبر نیست.');
+  }
+
+  event.target.value = '';
+};
+
+$('clearBtn').onclick = () => {
+  if(!confirm('آیا از حذف تمام برنامه‌ها مطمئنی؟')) return;
+
+  tasks = [];
+  save();
+  render();
+
+  alert('برنامه‌ها پاک شدند.');
+};
+
+updateClock();
 render();
-};
 
-$('taskForm').onsubmit=e=>{
-e.preventDefault();
-tasks.unshift({
-id:Date.now(),
-name:$('taskInput').value.trim(),
-date:$('taskDate').value,
-priority:$('taskPriority').value,
-done:false
-});
-$('taskInput').value='';
-save();
-};
-
-$('taskFilter').onchange=renderTasks;
-
-function renderTasks(){
-let filter=$('taskFilter').value;
-let shown=tasks.filter(t=>
-filter==='all'||(filter==='done'?t.done:!t.done)
-);
-$('taskList').innerHTML=shown.length?shown.map(t=>
-<div class="item ${t.done?'done':''}">
-<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
-<span class="item-name">${escapeHtml(t.name)}
-<span class="pill">${t.priority}</span>
-<div class="small">${t.date||'بدون تاریخ'}</div>
-</span>
-<button class="danger" onclick="deleteTask(${t.id})">حذف</button>
-</div>).join(''):'<p class="muted">موردی وجود ندارد.</p>';
-}
-function toggleTask(id){
-tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
-save();
-}
-function deleteTask(id){
-tasks=tasks.filter(t=>t.id!==id);
-save();
-}
-
-$('studyForm').onsubmit=e=>{
-e.preventDefault();
-let subject=$('subjectInput').value.trim();
-let minutes=Number($('minutesInput').value);
-if(!subject!Number.isInteger(minutes)minutes<1||minutes>1440)return;
-studies.unshift({
-id:Date.now(),subject,minutes,
-date:new Date().toISOString().slice(0,10)
-});
-$('subjectInput').value='';
-$('minutesInput').value='';
-save();
-};
-
-function renderStudies(){
-$('studyList').innerHTML=studies.length?studies.map(s=>
-<div class="item">
-<span class="item-name">${escapeHtml(s.subject)}
-<span class="pill">${s.minutes} دقیقه</span>
-<div class="small">${s.date}</div>
-</span>
-<button class="danger" onclick="deleteStudy(${s.id})">حذف</button>
-</div>).join(''):'<p class="muted">هنوز جلسه‌ای ثبت نشده.</p>';
-}
-function deleteStudy(id){
-studies=studies.filter(s=>s.id!==id);
-save();
-}
-
-$('goalForm').onsubmit=e=>{
-e.preventDefault();
-goals.push({
-id:Date.now(),
-name:$('goalInput').value.trim(),
-progress:0
-});
-$('goalInput').value='';
-save();
-};
-
-function renderGoals(){
-$('goalList').innerHTML=goals.length?goals.map(g=>
-<div class="item" style="display:block">
-<div class="row">
-<strong>${escapeHtml(g.name)}</strong>
-<button class="danger" style="flex:0 0 auto" onclick="deleteGoal(${g.id})">حذف</button>
-</div>
-<div class="row">
-<input type="range" min="0" max="100" value="${g.progress}"
-oninput="updateGoal(${g.id},this.value)">
-<span>${g.progress}%</span>
-</div>
-<div class="progress">
-<div class="fill" style="width:${g.progress}%"></div>
-</div>
-</div>).join(''):'<p class="muted">هنوز هدفی ثبت نشده.</p>';
-}
-function updateGoal(id,value){
-goals=goals.map(g=>g.id===id?{...g,progress:Number(value)}:g);
-localStorage.setItem('lm_goals',JSON.stringify(goals));
-renderGoals();
-renderDashboard();
-}
-function deleteGoal(id){
-goals=goals.filter(g=>g.id!==id);
-save();
-}
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function renderDashboard(){
-let done=tasks.filter(t=>t.done).length;
-let total=tasks.length;
-let mins=studies.reduce((a,s)=>a+s.minutes,0);
-$('doneCount').textContent=done;
-$('allCount').textContent=total;
-$('studyTotal').textContent=mins;
-$('taskPercent').textContent=(total?Math.round(done/total*100):0)+'%';
-$('taskFill').style.width=(total?done/total*100:0)+'%';
-
-$('dashTasks').innerHTML=tasks.slice(0,5).map(t=>
-<div class="item"><span>${t.done?'✓':'○'} ${escapeHtml(t.name)}</span></div>
-).join('')||'هنوز کاری اضافه نکردی.';
-
-$('dashGoals').innerHTML=goals.map(g=>
-<div style="margin:10px 0">${escapeHtml(g.name)} — ${g.progress}%
-<div class="progress"><div class="fill" style="width:${g.progress}%"></div></div></div>
-).join('')||'هنوز هدفی ثبت نشده.';
-
-let days=['ش','ی','د','س','چ','پ','ج'];
-$('weekChart').innerHTML=days.map((d,i)=>{
-let date=new Date();
-date.setDate(date.getDate()-(6-i));
-let key=date.toISOString().slice(0,10);
-let n=studies.filter(s=>s.date===key).reduce((a,s)=>a+s.minutes,0);
-return <div><div class="bar-wrap"><div class="bar" style="height:${Math.min(100,n/2)}%"></div></div><div class="day">${d}</div></div>;
-}).join('');
-}
-
-let calDate=new Date();
-function renderCalendar(){
-let y=calDate.getFullYear(),m=calDate.getMonth();
-let first=new Date(y,m,1).getDay();
-let count=new Date(y,m+1,0).getDate();
-$('monthTitle').textContent=new Intl.DateTimeFormat('fa-IR',{month:'long',year:'numeric'}).format(calDate);
-let html=['ش','ی','د','س','چ','پ','ج'].map(x=><div class="head">${x}</div>).join('');
-let offset=(first+1)%7;
-for(let i=0;i<offset;i++)html+='<div></div>';
-for(let d=1;d<=count;d++){
-let today=new Date();
-html+=<div class="${d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear()?'today':''}">${new Intl.NumberFormat('fa-IR').format(d)}</div>;
-}
-$('calendarGrid').innerHTML=html;
-}
-$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};
-$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
-
-let remaining=25*60,interval=null;
-function showTimer(){
-$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-}
-$('timerStart').onclick=()=>{
-if(interval)return;
-interval=setInterval(()=>{
-if(remaining>0){remaining--;showTimer()}
-else{
-clearInterval(interval);interval=null;
-alert('آفرین! زمان تمرکزت تمام شد. کمی استراحت کن.');
-}
-},1000);
-};
-$('timerPause').onclick=()=>{clearInterval(interval);interval=null};
-$('timerReset').onclick=()=>{
-clearInterval(interval);interval=null;
-remaining=25*60;showTimer();
-};
-
-$('notesArea').addEventListener('input',()=>{
-localStorage.setItem('lm_notes',$('notesArea').value);
-$('saveStatus').textContent='یادداشت ذخیره شد ✓';
-});
-
-render();
-renderCalendar();
-showTimer();
 </script>
+
 </body>
 </html>
 
